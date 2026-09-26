@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "155089144128",
+    "project_id": "rideshareapp-4d675",
+    "storage_bucket": "rideshareapp-4d675.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:155089144128:android:21827c302b3f55f11292a5",
+        "android_client_info": {
+          "package_name": "com.example.rideshare_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDBz49Qa1nhp8fTYg51a35PNaXkoyy9VcI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
