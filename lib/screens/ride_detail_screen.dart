@@ -102,6 +102,11 @@ class _RideDetailScreenState extends State<RideDetailScreen> {
         passengerTrustScore: (widget.passengerData['trust_score'] ?? 0.5).toDouble(),
         payAmountLkr:        payAmount,
         savingLkr:           savingLkr,
+        // Denormalized so the driver's incoming-requests screen can show
+        // the route/time without a second Firestore read per request.
+        fromLocation:        widget.rideData['from_location'] ?? '',
+        toLocation:          widget.rideData['to_location'] ?? '',
+        departureTime:       widget.rideData['departure_time'] as Timestamp?,
       );
 
       if (mounted) {

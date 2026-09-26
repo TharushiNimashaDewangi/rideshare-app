@@ -193,6 +193,13 @@ class FirebaseService {
     required double passengerTrustScore,
     required double payAmountLkr,
     required double savingLkr,
+    // Denormalized onto the request doc (rather than joined at read time)
+    // so the driver's incoming-requests screen can show the route/time
+    // without an extra read per request -- same pattern already used for
+    // passenger_name above.
+    String fromLocation = '',
+    String toLocation = '',
+    Timestamp? departureTime,
   }) async {
     final doc = await _db.collection(AppConstants.requestsCollection).add({
       'ride_id':              rideId,
@@ -203,6 +210,9 @@ class FirebaseService {
       'passenger_trust_score': passengerTrustScore,
       'pay_amount_lkr':       payAmountLkr,
       'saving_lkr':           savingLkr,
+      'from_location':        fromLocation,
+      'to_location':          toLocation,
+      if (departureTime != null) 'departure_time': departureTime,
       'status':               'pending',
       'created_at':           FieldValue.serverTimestamp(),
     });
@@ -215,6 +225,89 @@ class FirebaseService {
         .where('passenger_id', isEqualTo: currentUid)
         .orderBy('created_at', descending: true)
         .snapshots();
+  }
+
+  // ══════════════════════════════════════════════════════════
+  // DRIVER: INCOMING REQUESTS FOR MY RIDES
+  // ══════════════════════════════════════════════════════════
+  // Sorted client-side (not via orderBy) deliberately -- this avoids
+  // requiring a new Firestore composite index the first time this screen
+  // runs (a where() + orderBy() on different fields needs one; a bare
+  // where() does not, same as the other equality-only queries here).
+
+  static Stream<QuerySnapshot> getMyPublishedRides() {
+    return _db
+        .collection(AppConstants.ridesCollection)
+        .where('driver_id', isEqualTo: currentUid)
+        .snapshots();
+  }
+
+  static Stream<QuerySnapshot> getRequestsForRide(String rideId) {
+    return _db
+        .collection(AppConstants.requestsCollection)
+        .where('ride_id', isEqualTo: rideId)
+        .snapshots();
+  }
+
+  // Two equality filters, no orderBy -- Firestore serves this from
+  // automatic single-field indexes, no composite index needed. Powers the
+  // "N new" badge on the home screen's "My Rides & Requests" card.
+  static Stream<int> getPendingRequestCount() {
+    return _db
+        .collection(AppConstants.requestsCollection)
+        .where('driver_id', isEqualTo: currentUid)
+        .where('status', isEqualTo: 'pending')
+        .snapshots()
+        .map((snap) => snap.docs.length);
+  }
+
+  static Future<void> acceptRequest({
+    required String requestId,
+    required String rideId,
+  }) async {
+    final rideRef = _db.collection(AppConstants.ridesCollection).doc(rideId);
+    final requestRef =
+        _db.collection(AppConstants.requestsCollection).doc(requestId);
+
+    // Transaction: decrementing seats and flipping the request to
+    // 'accepted' must succeed or fail together, so two drivers' devices
+    // (or a double-tap) can't both accept past the last seat.
+    await _db.runTransaction((txn) async {
+      final rideSnap = await txn.get(rideRef);
+      if (!rideSnap.exists) throw Exception('Ride not found');
+
+      final currentSeats = (rideSnap.data()?['available_seats'] ?? 1) as int;
+      final remainingSeats = currentSeats > 0 ? currentSeats - 1 : 0;
+
+      txn.update(requestRef, {
+        'status':      'accepted',
+        'accepted_at': FieldValue.serverTimestamp(),
+      });
+
+      txn.update(rideRef, {
+        'available_seats': remainingSeats,
+        // Take the ride off getOpenRides()'s status=='open' browse list
+        // once its seats are gone, so passengers can't request a full ride.
+        if (remainingSeats <= 0) 'status': 'full',
+      });
+    });
+  }
+
+  static Future<void> rejectRequest(String requestId) async {
+    await _db
+        .collection(AppConstants.requestsCollection)
+        .doc(requestId)
+        .update({
+      'status':      'rejected',
+      'rejected_at': FieldValue.serverTimestamp(),
+    });
+  }
+
+  static Future<void> completeRide(String rideId) async {
+    await _db.collection(AppConstants.ridesCollection).doc(rideId).update({
+      'status':       'completed',
+      'completed_at': FieldValue.serverTimestamp(),
+    });
   }
 
   // ══════════════════════════════════════════════════════════

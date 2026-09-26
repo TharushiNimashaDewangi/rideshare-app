@@ -5,6 +5,7 @@ import '../widgets/trust_badge.dart';
 import 'publish_ride_screen.dart';
 import 'find_rides_screen.dart';
 import 'my_requests_screen.dart';
+import 'driver_requests_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -283,6 +284,32 @@ class _HomeScreenState extends State<HomeScreen> {
                   context,
                   MaterialPageRoute(builder: (_) => const MyRequestsScreen()),
                 ),
+              ),
+              const SizedBox(height: 10),
+
+              // ── Driver: incoming requests for rides I published ──
+              // Live Firestore stream = the "notification" that was
+              // previously missing entirely on the driver's side; the
+              // badge count updates the moment a passenger requests to
+              // join, no app restart needed.
+              StreamBuilder<int>(
+                stream: FirebaseService.getPendingRequestCount(),
+                builder: (context, snap) {
+                  final pending = snap.data ?? 0;
+                  return _actionCard(
+                    icon: Icons.inbox_outlined,
+                    title: pending > 0
+                        ? 'My Rides & Requests ($pending new)'
+                        : 'My Rides & Requests',
+                    subtitle: 'Accept or reject passengers, mark rides complete',
+                    color: const Color(0xFF1D9E75),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => const DriverRequestsScreen()),
+                    ),
+                  );
+                },
               ),
 
               const SizedBox(height: 24),
