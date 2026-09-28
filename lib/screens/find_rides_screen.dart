@@ -230,10 +230,10 @@ class _FindRidesScreenState extends State<FindRidesScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1e4035).withOpacity(0.07),
+                        color: const Color(0xFF1e4035).withValues(alpha: 0.07),
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: const Color(0xFF1e4035).withOpacity(0.2)),
+                          color: const Color(0xFF1e4035).withValues(alpha: 0.2)),
                       ),
                       child: const Icon(Icons.swap_vert,
                           color: Color(0xFF1e4035), size: 18),
@@ -308,7 +308,7 @@ class _FindRidesScreenState extends State<FindRidesScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.search_rounded,
-                size: 72, color: Colors.grey.withOpacity(0.35)),
+                size: 72, color: Colors.grey.withValues(alpha: 0.35)),
             const SizedBox(height: 16),
             const Text('Where are you going?',
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w500)),
@@ -354,7 +354,7 @@ class _FindRidesScreenState extends State<FindRidesScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.directions_car_outlined,
-                size: 72, color: Colors.grey.withOpacity(0.35)),
+                size: 72, color: Colors.grey.withValues(alpha: 0.35)),
             const SizedBox(height: 16),
             const Text('No compatible rides found',
                 style: TextStyle(
@@ -538,10 +538,10 @@ class _RideCard extends StatelessWidget {
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-              color: matchColor.withOpacity(0.3), width: 1.5),
+              color: matchColor.withValues(alpha: 0.3), width: 1.5),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
+              color: Colors.black.withValues(alpha: 0.04),
               blurRadius: 6,
               offset: const Offset(0, 2),
             ),
@@ -555,7 +555,7 @@ class _RideCard extends StatelessWidget {
               padding:
                   const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               decoration: BoxDecoration(
-                color: matchColor.withOpacity(0.08),
+                color: matchColor.withValues(alpha: 0.08),
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(13)),
               ),
@@ -572,13 +572,13 @@ class _RideCard extends StatelessWidget {
                   const SizedBox(width: 5),
                   Text('· $confidence',
                       style: TextStyle(
-                          color: matchColor.withOpacity(0.65),
+                          color: matchColor.withValues(alpha: 0.65),
                           fontSize: 11)),
                   const Spacer(),
                   Text('Tap for details →',
                       style: TextStyle(
                           fontSize: 10,
-                          color: Colors.grey.withOpacity(0.6))),
+                          color: Colors.grey.withValues(alpha: 0.6))),
                 ],
               ),
             ),
@@ -594,7 +594,7 @@ class _RideCard extends StatelessWidget {
                     width: 48,
                     height: 48,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1e4035).withOpacity(0.09),
+                      color: const Color(0xFF1e4035).withValues(alpha: 0.09),
                       shape: BoxShape.circle,
                     ),
                     child: Center(

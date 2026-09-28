@@ -198,9 +198,9 @@ class _RideRequestsCardState extends State<_RideRequestsCard> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: _statusColor(status).withOpacity(0.1),
+                  color: _statusColor(status).withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: _statusColor(status).withOpacity(0.4)),
+                  border: Border.all(color: _statusColor(status).withValues(alpha: 0.4)),
                 ),
                 child: Text(
                   status.toString().toUpperCase(),
@@ -307,7 +307,7 @@ class _RideRequestsCardState extends State<_RideRequestsCard> {
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
                               color: (reqStatus == 'accepted' ? const Color(0xFF1D9E75) : Colors.red)
-                                  .withOpacity(0.1),
+                                  .withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(

@@ -45,8 +45,6 @@ class _RideDetailScreenState extends State<RideDetailScreen> {
     setState(() => _isLoadingShapley = true);
     try {
       final totalCost = (widget.rideData['estimated_cost_lkr'] ?? 500.0).toDouble();
-      final driverName    = widget.rideData['driver_name'] ?? 'Driver';
-      final passengerName = widget.passengerData['name'] ?? 'Passenger';
 
       // Estimate solo costs based on distance/proportion
       // In production: use actual distance calculations
@@ -163,9 +161,9 @@ class _RideDetailScreenState extends State<RideDetailScreen> {
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: matchColor.withOpacity(0.08),
+                color: matchColor.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: matchColor.withOpacity(0.4),
+                border: Border.all(color: matchColor.withValues(alpha: 0.4),
                     width: 1.5),
               ),
               child: Column(
@@ -191,7 +189,7 @@ class _RideDetailScreenState extends State<RideDetailScreen> {
                   Text(
                     '$confidence confidence · ${isMatch ? "Good match ✓" : "Poor match ✗"}',
                     style: TextStyle(
-                        fontSize: 13, color: matchColor.withOpacity(0.8)),
+                        fontSize: 13, color: matchColor.withValues(alpha: 0.8)),
                   ),
                   const SizedBox(height: 12),
 
@@ -244,7 +242,7 @@ class _RideDetailScreenState extends State<RideDetailScreen> {
                       Container(
                         width: 44, height: 44,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1e4035).withOpacity(0.1),
+                          color: const Color(0xFF1e4035).withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(Icons.person,
@@ -360,7 +358,6 @@ class _RideDetailScreenState extends State<RideDetailScreen> {
                     ...(_shapleyResult!['allocations'] as List).map((alloc) {
                       final pid       = alloc['passenger_id'] as String;
                       final payLkr    = (alloc['pay_lkr'] as num).toDouble();
-                      final savingLkr = (alloc['saving_lkr'] as num).toDouble();
                       final savingPct = alloc['saving_pct'] as String;
                       final isMe      = pid.contains(FirebaseService.currentUid);
                       final label     = isMe ? 'You (Passenger)' : driverName;

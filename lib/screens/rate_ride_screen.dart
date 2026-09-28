@@ -278,7 +278,7 @@ class _RateRideScreenState extends State<RateRideScreen> {
               Container(
                 width: 44, height: 44,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1e4035).withOpacity(0.1),
+                  color: const Color(0xFF1e4035).withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.person, color: Color(0xFF1e4035)),

@@ -120,13 +120,16 @@ class _LoginScreenState extends State<LoginScreen> {
 
   // ── Friendly error messages ────────────────────────────────
   String _friendlyError(String raw) {
-    if (raw.contains('user-not-found'))
+    if (raw.contains('user-not-found')) {
       return 'No account found with this email';
+    }
     if (raw.contains('wrong-password')) return 'Incorrect password';
-    if (raw.contains('email-already'))
+    if (raw.contains('email-already')) {
       return 'An account already exists with this email';
-    if (raw.contains('invalid-email'))
+    }
+    if (raw.contains('invalid-email')) {
       return 'Please enter a valid email address';
+    }
     if (raw.contains('weak-password')) return 'Password is too weak';
     return 'Something went wrong. Please try again.';
   }
@@ -220,7 +223,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       // Gender preference
                       DropdownButtonFormField<String>(
-                        value: _selectedGender,
+                        initialValue: _selectedGender,
                         decoration: const InputDecoration(
                           labelText: 'Gender Preference for Rides',
                           prefixIcon: Icon(Icons.people_outline),

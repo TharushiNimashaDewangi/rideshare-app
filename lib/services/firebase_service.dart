@@ -212,7 +212,7 @@ class FirebaseService {
       'saving_lkr':           savingLkr,
       'from_location':        fromLocation,
       'to_location':          toLocation,
-      if (departureTime != null) 'departure_time': departureTime,
+      'departure_time': ?departureTime,
       'status':               'pending',
       'created_at':           FieldValue.serverTimestamp(),
     });

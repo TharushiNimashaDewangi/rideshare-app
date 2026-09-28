@@ -29,11 +29,12 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _isLoading = true);
     try {
       final data = await FirebaseService.getCurrentUser();
-      if (mounted)
+      if (mounted) {
         setState(() {
           _userData = data;
           _isLoading = false;
         });
+      }
     } catch (e) {
       debugPrint('_loadUser error: $e'); // <-- add this
       if (mounted) setState(() => _isLoading = false);
@@ -402,7 +403,7 @@ class _HomeScreenState extends State<HomeScreen> {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.1),
+                color: color.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(icon, color: color, size: 22),
